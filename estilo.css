@@ -86,13 +86,11 @@ p,figure{margin:0}
 .sobre li b{display:block;font-weight:400;color:var(--tinta);font-size:20px}
 
 /* Contacto */
-.contacto{position:relative;min-height:calc(var(--alto) - 120px);padding:clamp(40px,9vh,100px) var(--lado);overflow:hidden}
-.contacto div{position:relative;z-index:1}
+.contacto{min-height:calc(var(--alto) - 120px);padding:clamp(40px,9vh,100px) var(--lado)}
 .contacto p{margin:24px 0 clamp(36px,8vh,80px);font-size:23px}
 .contacto a{display:flex;align-items:center;width:fit-content;min-height:48px;font-size:21px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px;text-decoration-color:#c9ccd2;transition:text-decoration-color .4s}
 .contacto a:hover{text-decoration-color:var(--tinta)}
 .contacto .correo{margin-bottom:14px;font-size:clamp(25px,3vw,44px)}
-.contacto img{position:absolute;right:-9vw;top:8vh;width:min(44vw,640px)}
 
 /* Proyecto */
 /* Entrada: obra a pantalla completa con el texto encima, sobre un velo del color de la propia obra */
@@ -174,11 +172,7 @@ footer{padding:70px var(--lado) 30px;font-size:16px;color:var(--suave)}
   .reja{grid-template-columns:1fr 1fr}
   .sobre{grid-template-columns:minmax(0,1fr)}
   .retrato{position:static}
-  /* Como en la portada: el título sobre la flor y los datos ya sobre blanco */
-  .contacto{min-height:0;padding-top:70vw;padding-bottom:20px}
-  .contacto h1{font-size:17vw;line-height:1}
-  .contacto p{margin:26px 0 28px;font-size:18px}
-  .contacto img{right:1vw;top:8px;width:94vw}
+  .contacto p{font-size:18px}
   .sobre li{grid-template-columns:minmax(0,1fr)}
   .par{grid-template-columns:minmax(0,1fr)}
   .proyecto figure{height:82svh}
