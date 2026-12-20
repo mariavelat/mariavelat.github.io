@@ -41,8 +41,7 @@ p,figure{margin:0}
 .apertura img{width:100%;animation:florecer 1.8s cubic-bezier(.16,.7,.2,1) both,aparecer .7s both}
 @keyframes florecer{from{scale:.94;rotate:-5deg}}
 .titular{position:absolute;z-index:1;left:var(--lado);bottom:clamp(40px,14vh,150px);pointer-events:none}
-.titular h1{font-size:clamp(56px,7vw,124px);line-height:.98;letter-spacing:-.015em}
-.titular h1 span{display:block}
+.titular h1{white-space:nowrap;font-size:clamp(56px,7vw,124px);line-height:.98;letter-spacing:-.015em}
 .titular p{margin-top:clamp(14px,2.4vh,24px);font-size:20px}
 
 .obra{display:block;margin-bottom:clamp(120px,22vh,260px)}
@@ -161,7 +160,7 @@ footer{padding:70px var(--lado) 30px;font-size:16px;color:var(--suave)}
   /* El nombre va sobrepuesto a la parte baja de la flor; el subtítulo cae ya sobre blanco */
   .apertura{height:auto;min-height:0;margin-bottom:56px}
   .apertura a{position:absolute;right:1vw;top:8px;width:94vw}
-  .titular{position:relative;bottom:auto;padding:58vw 0 6px}
+  .titular{position:relative;bottom:auto;padding:75vw 0 6px}
   .titular h1{font-size:17vw}
   .titular p{font-size:18px}
   .duo .marco,.duo.vuelta .marco{grid-column:1/12;height:112vw}
