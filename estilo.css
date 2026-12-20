@@ -53,16 +53,19 @@ p,figure{margin:0}
 .chica img{width:100%}
 .sola{width:min(84vw,620px);margin-inline:auto}
 
+.todos{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:48px;margin:0 auto clamp(90px,16vh,170px);font-size:clamp(24px,2.2vw,32px);text-align:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:9px;text-decoration-color:#c9ccd2;transition:text-decoration-color .4s}
+.todos:hover{text-decoration-color:var(--tinta)}
+
 /* Índice */
 .indice{padding:64px var(--lado) clamp(120px,20vh,220px)}
-.indice h2,.sobre h1{font-size:clamp(32px,3.6vw,50px)}
+.indice h1,.sobre h1{font-size:clamp(32px,3.6vw,50px)}
 .filtro:not([hidden]){display:flex;flex-wrap:wrap;gap:0 28px;margin:22px 0 -14px}
 .filtro button{min-height:44px;padding:0;border:0;background:none;color:var(--suave);font:19px var(--times);cursor:pointer;transition:color .3s}
 .filtro button:hover{color:var(--tinta)}
 .filtro button[aria-pressed=true]{color:var(--tinta);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
 .reja a[hidden]{display:none}
 .reja a.entra{animation:aparecer .6s both}
-.reja{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(14px,2.4vw,36px);margin-top:54px}
+.reja{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,72px) clamp(14px,2.4vw,36px);margin-top:54px}
 .mini{overflow:hidden;background:#f3f3f2}
 .mini img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.6,.2,1)}
 .reja a:hover .mini img{transform:scale(1.05)}
