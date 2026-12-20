@@ -146,15 +146,15 @@ footer{padding:70px var(--lado) 30px;font-size:16px;color:var(--suave)}
   .burger i{width:22px;height:1.5px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
   .burger[aria-expanded=true] i:first-child{transform:translateY(4.25px) rotate(45deg)}
   .burger[aria-expanded=true] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
-  .enlaces{position:fixed;inset:var(--menu) 0 0;flex-direction:column;gap:6px;padding:9vh var(--lado);background:#fff;overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+  .enlaces{position:fixed;inset:var(--menu) 0 0;flex-direction:column;gap:2px;padding:20px var(--lado);background:#fff;overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
   .abierto .enlaces{visibility:visible;opacity:1}
-  .menu .enlaces a{min-height:60px;font-size:38px;color:var(--tinta)}
+  .menu .enlaces a{min-height:48px;font-size:22px;color:var(--tinta)}
   .menu .enlaces a[aria-current]{color:var(--suave)}
   .llena .marco{height:calc(86svh - var(--menu))}
-  /* El nombre, arriba y por delante; la flor asoma por detrás */
-  .apertura{height:auto;min-height:0;padding:18px 0 10px;margin-bottom:56px}
-  .titular{position:relative;bottom:auto}
-  .apertura a{position:relative;right:auto;top:auto;display:block;width:min(80vw,50svh);margin:-1vw 2vw 0 auto}
+  /* El nombre va sobrepuesto a la parte baja de la flor; el subtítulo cae ya sobre blanco */
+  .apertura{height:auto;min-height:0;margin-bottom:56px}
+  .apertura a{position:absolute;right:1vw;top:8px;width:94vw}
+  .titular{position:relative;bottom:auto;padding:58vw 0 6px}
   .titular h1{font-size:17vw}
   .titular p{font-size:18px}
   .duo .marco,.duo.vuelta .marco{grid-column:1/12;height:112vw}
