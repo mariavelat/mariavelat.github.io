@@ -40,6 +40,19 @@
   quieto.addEventListener('change', pedir);
   mover();
 
+  // Menú en móvil
+  const menu = document.querySelector('.menu'), burger = menu.querySelector('.burger');
+  const abrir = si => {
+    menu.classList.toggle('abierto', si);
+    burger.setAttribute('aria-expanded', si);
+    document.documentElement.style.overflow = si ? 'hidden' : '';
+  };
+  const abierto = () => burger.getAttribute('aria-expanded') === 'true';
+  burger.addEventListener('click', () => abrir(!abierto()));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && abierto()) { abrir(false); burger.focus(); } });
+  matchMedia('(max-width:760px)').addEventListener('change', () => { if (abierto()) abrir(false); });
+  addEventListener('pageshow', e => { if (e.persisted) abrir(false); });
+
   // Filtro del índice
   const filtro = document.querySelector('.filtro');
   if (filtro) {

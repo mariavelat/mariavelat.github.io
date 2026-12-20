@@ -19,6 +19,8 @@ p,figure{margin:0}
 .menu{position:sticky;top:0;z-index:10;height:var(--menu);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--lado);background:#fff}
 .menu a,.idiomas span{display:inline-flex;align-items:center;min-height:44px}
 .marca{font:20px/1 var(--times);white-space:nowrap}
+.enlaces{display:flex;gap:inherit}
+.burger{display:none}
 .menu nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);font-size:17px;white-space:nowrap}
 .menu nav a{color:var(--suave);transition:color .3s}
 .menu nav a:hover,.menu nav a[aria-current]{color:var(--tinta)}
@@ -139,10 +141,20 @@ footer{padding:70px var(--lado) 30px;font-size:16px;color:var(--suave)}
 @media(max-width:760px){
   :root{--menu:56px}
   .marca{font-size:18px}
-  .menu{gap:10px}.menu nav{font-size:16px;gap:11px}
+  .menu nav{gap:14px}
+  .burger{display:grid;place-content:center;gap:7px;width:48px;height:48px;margin-right:-13px;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .burger i{width:22px;height:1.5px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .burger[aria-expanded=true] i:first-child{transform:translateY(4.25px) rotate(45deg)}
+  .burger[aria-expanded=true] i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+  .enlaces{position:fixed;inset:var(--menu) 0 0;flex-direction:column;gap:6px;padding:9vh var(--lado);background:#fff;overflow:auto;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+  .abierto .enlaces{visibility:visible;opacity:1}
+  .menu .enlaces a{min-height:60px;font-size:38px;color:var(--tinta)}
+  .menu .enlaces a[aria-current]{color:var(--suave)}
   .llena .marco{height:calc(86svh - var(--menu))}
-  .apertura a{right:6vw;top:5%;width:min(88vw,54svh)}
-  .titular{bottom:36px}
+  /* El nombre, arriba y por delante; la flor asoma por detrás */
+  .apertura{height:auto;min-height:0;padding:18px 0 10px;margin-bottom:56px}
+  .titular{position:relative;bottom:auto}
+  .apertura a{position:relative;right:auto;top:auto;display:block;width:min(80vw,50svh);margin:-1vw 2vw 0 auto}
   .titular h1{font-size:17vw}
   .titular p{font-size:18px}
   .duo .marco,.duo.vuelta .marco{grid-column:1/12;height:112vw}
@@ -166,3 +178,4 @@ footer{padding:70px var(--lado) 30px;font-size:16px;color:var(--suave)}
   html{scroll-behavior:auto}*{transition:none!important;animation:none!important}
   @view-transition{navigation:none}
 }
+@media(max-width:760px) and (scripting:none){.enlaces{position:static;flex-direction:row;padding:0;visibility:visible;opacity:1}.menu .enlaces a{font-size:16px}.burger{display:none}}
