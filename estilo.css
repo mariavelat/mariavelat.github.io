@@ -60,7 +60,7 @@ p,figure{margin:0}
 
 /* Índice */
 .indice{padding:64px var(--lado) clamp(120px,20vh,220px)}
-.indice h1,.sobre h1{font-size:clamp(32px,3.6vw,50px)}
+.indice h1,.sobre h1,.contacto h1{font-size:clamp(32px,3.6vw,50px)}
 .filtro:not([hidden]){display:flex;flex-wrap:wrap;gap:0 28px;margin:22px 0 -14px}
 .filtro button{min-height:44px;padding:0;border:0;background:none;color:var(--suave);font:19px var(--times);cursor:pointer;transition:color .3s}
 .filtro button:hover{color:var(--tinta)}
@@ -84,6 +84,15 @@ p,figure{margin:0}
 .sobre li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:2px 24px;padding:18px 0}
 .sobre li span,.sobre li div{color:var(--suave)}
 .sobre li b{display:block;font-weight:400;color:var(--tinta);font-size:20px}
+
+/* Contacto */
+.contacto{position:relative;min-height:calc(var(--alto) - 120px);padding:clamp(40px,9vh,100px) var(--lado);overflow:hidden}
+.contacto div{position:relative;z-index:1}
+.contacto p{margin:24px 0 clamp(36px,8vh,80px);font-size:23px;max-width:30ch}
+.contacto a{display:flex;align-items:center;width:fit-content;min-height:48px;font-size:21px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px;text-decoration-color:#c9ccd2;transition:text-decoration-color .4s}
+.contacto a:hover{text-decoration-color:var(--tinta)}
+.contacto .correo{margin-bottom:14px;font-size:clamp(25px,3vw,44px)}
+.contacto img{position:absolute;right:-9vw;top:8vh;width:min(44vw,640px)}
 
 /* Proyecto */
 /* Entrada: obra a pantalla completa con el texto encima, sobre un velo del color de la propia obra */
@@ -165,6 +174,8 @@ footer{padding:70px var(--lado) 30px;font-size:16px;color:var(--suave)}
   .reja{grid-template-columns:1fr 1fr}
   .sobre{grid-template-columns:minmax(0,1fr)}
   .retrato{position:static}
+  .contacto{min-height:0;padding-bottom:20px}
+  .contacto img{position:static;width:78vw;margin:44px -14vw 0 auto}
   .sobre li{grid-template-columns:minmax(0,1fr)}
   .par{grid-template-columns:minmax(0,1fr)}
   .proyecto figure{height:82svh}
