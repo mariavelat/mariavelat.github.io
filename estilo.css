@@ -78,7 +78,7 @@ p,figure{margin:0}
 /* Sobre Maria */
 .sobre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(40px,8vw,130px);padding:clamp(40px,9vh,100px) var(--lado) clamp(60px,12vh,140px);align-items:start}
 .retrato{width:100%;max-width:600px;position:sticky;top:calc(var(--menu) + 20px)}
-.bio{margin-top:24px;font-size:23px;max-width:38ch}
+.bio{margin-top:24px;font-size:23px;text-wrap:pretty}
 .sobre h2{font-size:24px;margin:60px 0 12px}
 .sobre ol{list-style:none;margin:0;padding:0}
 .sobre li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:2px 24px;padding:18px 0}
@@ -88,7 +88,7 @@ p,figure{margin:0}
 /* Contacto */
 .contacto{position:relative;min-height:calc(var(--alto) - 120px);padding:clamp(40px,9vh,100px) var(--lado);overflow:hidden}
 .contacto div{position:relative;z-index:1}
-.contacto p{margin:24px 0 clamp(36px,8vh,80px);font-size:23px;max-width:30ch}
+.contacto p{margin:24px 0 clamp(36px,8vh,80px);font-size:23px}
 .contacto a{display:flex;align-items:center;width:fit-content;min-height:48px;font-size:21px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:8px;text-decoration-color:#c9ccd2;transition:text-decoration-color .4s}
 .contacto a:hover{text-decoration-color:var(--tinta)}
 .contacto .correo{margin-bottom:14px;font-size:clamp(25px,3vw,44px)}
@@ -102,8 +102,9 @@ p,figure{margin:0}
 /* El velo va con la imagen; en las piezas enteras solo hace falta en pantallas estrechas */
 .entrada figure::after{content:"";position:absolute;inset:45% 0 0;pointer-events:none;transition:opacity .4s;
   background:linear-gradient(to top,var(--base) 8%,color-mix(in srgb,var(--base) 80%,#0000) 50%,#0000)}
-@media(min-width:1100px){.entrada .entera::after{display:none}.entrada .entera~.ficha h1{max-width:min(24ch,27vw)}}
-.ficha h1{font-size:clamp(27px,3vw,50px);line-height:1.12;max-width:24ch}
+/* En escritorio la pieza sube un poco para que el título quepa en una línea debajo, sin pisarla */
+@media(min-width:1100px){.entrada .entera::after{display:none}.proyecto .entrada figure.entera{place-items:start center}.proyecto .entrada .entera img{height:min(calc(100% - 120px),var(--max))}}
+.ficha h1{font-size:clamp(27px,2.5vw,42px);line-height:1.15}
 .ficha p{display:flex;flex-direction:column;margin-top:16px;font-size:19px;line-height:1.45}
 .oscura .ficha{color:#fff}
 .entrada img{animation:acercar 1.8s cubic-bezier(.16,.7,.2,1) both}
@@ -174,8 +175,11 @@ footer{padding:70px var(--lado) 30px;font-size:16px;color:var(--suave)}
   .reja{grid-template-columns:1fr 1fr}
   .sobre{grid-template-columns:minmax(0,1fr)}
   .retrato{position:static}
-  .contacto{min-height:0;padding-bottom:20px}
-  .contacto img{position:static;width:78vw;margin:44px -14vw 0 auto}
+  /* Como en la portada: el título sobre la flor y los datos ya sobre blanco */
+  .contacto{min-height:0;padding-top:70vw;padding-bottom:20px}
+  .contacto h1{font-size:17vw;line-height:1}
+  .contacto p{margin:26px 0 28px;font-size:18px}
+  .contacto img{right:1vw;top:8px;width:94vw}
   .sobre li{grid-template-columns:minmax(0,1fr)}
   .par{grid-template-columns:minmax(0,1fr)}
   .proyecto figure{height:82svh}
