@@ -1,4 +1,13 @@
 {
+  // GitHub Pages deja que el navegador guarde las páginas 10 minutos: si hay una versión más nueva, se carga
+  const mia = document.documentElement.dataset.version;
+  fetch(location.pathname, { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').then(h => {
+    const nueva = (h.match(/data-version="(\w+)"/) || [])[1];
+    if (!nueva || nueva === mia || sessionStorage.getItem('version') === nueva) return;
+    sessionStorage.setItem('version', nueva); // una sola recarga por versión
+    location.reload();
+  }).catch(() => {});
+
   // Parallax suave: solo transform, y nada si se pide menos movimiento
   const quieto = matchMedia('(prefers-reduced-motion: reduce)');
   const capas = [...document.querySelectorAll('[data-paralaje],[data-sube]')].map(caja => ({
